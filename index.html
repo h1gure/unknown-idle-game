@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101321">
+<title>UNKNOWN — The Awakening</title>
+<style>
+:root{color-scheme:dark;--panel:#121827;--line:#303951;--text:#e8eaff;--muted:#929bb1;--accent:#b9b1ff;--glow:#8e87ef}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#20213b 0%,#0b0e18 55%);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:20px 14px 40px}
+main{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow,.muted,.small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px}h1{font-size:25px;letter-spacing:4px;margin:5px 0 0}.build{text-align:right;font-size:11px;line-height:1.6;color:var(--muted)}
+.panel{background:rgba(18,24,39,.94);border:1px solid var(--line);border-radius:13px;padding:15px}
+.core-panel{text-align:center;background:radial-gradient(ellipse at center,#282b50 0%,#121827 72%)}
+.label{font-size:11px;letter-spacing:2px;color:var(--muted)}.energy{font-size:clamp(34px,10vw,48px);font-weight:800;color:#d5cfff;margin:7px 0}
+.core{width:120px;height:120px;margin:20px auto 16px;border:0;border-radius:50%;display:grid;place-items:center;font-size:48px;color:white;background:radial-gradient(circle,#b8b2ff 0%,#66639c 20%,#292b50 49%,#141727 72%);box-shadow:0 0 28px #8e87ef77,inset 0 0 20px #c5bfff66;cursor:pointer;transition:transform .08s}
+.core:active,.harvest:active,.action:active{transform:scale(.97)}
+button{font:inherit;cursor:pointer}.harvest{width:100%;padding:16px;border:2px solid #8581bd;border-radius:11px;background:#252b47;color:white;font-weight:800;letter-spacing:2px;box-shadow:0 0 22px #6766a522}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat-value{font-size:22px;font-weight:800;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.action-list{display:grid;gap:9px}
+.action{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid #526184;border-radius:10px;background:#202940;color:var(--text);transition:transform .08s}
+.action:disabled{opacity:.38;cursor:not-allowed}.action b{font-size:13px}.action .small{font-size:11px;line-height:1.7}.plus{font-size:22px;color:var(--accent)}
+.transmission{font-size:13px;line-height:1.65;color:#c8c4ed}
+.progress{height:7px;background:#252b3e;border-radius:20px;overflow:hidden;margin-top:9px}.progress>div{height:100%;background:linear-gradient(90deg,#7772bd,#c2baff);width:0%;transition:width .2s}
+.milestone{font-size:11px;color:var(--muted);margin-top:7px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tab{border:1px solid var(--line);border-radius:9px;padding:10px 4px;background:#151c2d;color:#b9bfd2;font-size:11px}.tab.active{border-color:#8581bd;background:#292b49;color:white}
+.view[hidden]{display:none}
+.artifact-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.art-slot{min-height:94px;border:1px dashed #59617e;border-radius:10px;background:#0d1423;color:var(--text);padding:8px 5px;text-align:center;font-size:10px}
+.art-slot.filled{border-style:solid;border-color:var(--rarity,#8581bd);background:linear-gradient(145deg,#202640,#111827)}
+.art-icon{font-size:25px;display:block;margin-bottom:5px;text-shadow:0 0 12px currentColor}
+.artifact-list{display:grid;gap:8px;margin-top:10px}
+.artifact-card{border:1px solid var(--rarity,#394765);border-radius:9px;background:#151d2e;padding:10px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.artifact-card .small{line-height:1.55}.rarity{font-weight:800;letter-spacing:.6px;color:var(--rarity)}
+.artifact-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.mini-action{border:1px solid #59617e;border-radius:7px;background:#252b47;color:white;padding:7px 8px;font-size:10px}.mini-action:disabled{opacity:.35}
+.artifact-empty{border:1px dashed #46506a;border-radius:9px;padding:13px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.resource{background:#0d1423;border:1px solid #303951;border-radius:9px;padding:10px 7px;text-align:center}.resource strong{display:block;font-size:19px;margin-top:5px}.zone{border:1px solid #394765;background:#182238;border-radius:10px;padding:12px;margin-top:9px}.zone.selected{border-color:#a29aff;box-shadow:0 0 15px #8e87ef22}.zone.locked{opacity:.48}.zone-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.zone p{font-size:11px;line-height:1.6;color:var(--muted);margin:7px 0}.mine-button{width:100%;padding:14px;border:1px solid #8b83c7;border-radius:9px;background:#292747;color:#fff;font-weight:800;letter-spacing:1px;margin-top:10px}.mine-button:disabled{opacity:.4}.mine-log{font-size:11px;line-height:1.7;color:#c9c4ff;min-height:42px;margin-top:10px}.notice{border:1px solid #4b496f;background:#191b31;color:#c9c4ff;padding:11px;border-radius:9px;font-size:11px;line-height:1.5}
+.upgrade-grid{display:grid;gap:8px;margin-top:10px}.upgrade-card{border:1px solid #394765;background:#151d2e;border-radius:9px;padding:11px}.upgrade-card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.upgrade-card p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 9px}.upgrade-card button{width:100%;padding:10px;border:1px solid #716ba8;border-radius:8px;background:#282747;color:white;font-size:11px}.upgrade-card button:disabled{opacity:.38}.resource-cost{color:#c9c4ff;font-size:10px;line-height:1.6}
+
+.facility-intro{font-size:11px;line-height:1.65;color:#aab3ca;margin:0 0 12px}
+.facility-scene{position:relative;height:250px;overflow:hidden;border:2px solid #394765;border-radius:10px;background:linear-gradient(#151d31 0 58%,#20263a 58% 100%);image-rendering:pixelated;box-shadow:inset 0 0 35px #070b16}
+.facility-scene:before{content:"";position:absolute;inset:0 0 42% 0;background:repeating-linear-gradient(90deg,transparent 0 47px,#34405b 48px 50px),repeating-linear-gradient(0deg,transparent 0 37px,#34405b 38px 40px);opacity:.5}
+.facility-ceiling{position:absolute;top:0;left:0;right:0;height:12px;background:#303b55;border-bottom:3px solid #596584;box-shadow:0 4px 0 #111827}
+.facility-pipe{position:absolute;top:34px;left:0;width:100%;height:8px;background:#39445d;border-top:2px solid #697796;border-bottom:2px solid #151c2d}
+.facility-window{position:absolute;top:62px;width:62px;height:48px;border:4px solid #465574;background:linear-gradient(135deg,#253b58,#111a2b);box-shadow:inset 0 0 13px #72caff55}
+.facility-window.one{left:18px}.facility-window.two{right:18px}
+.facility-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#53617c;box-shadow:-15px 20px 0 -1px #53617c}
+.reactor-unit{position:absolute;left:50%;top:55px;transform:translateX(-50%);width:92px;height:112px;border:5px solid #566487;border-radius:9px 9px 3px 3px;background:linear-gradient(90deg,#202a42,#111827 50%,#202a42);box-shadow:0 0 18px #65d8ff33}
+.reactor-core{position:absolute;left:50%;top:17px;transform:translateX(-50%);width:48px;height:48px;border:5px solid #6876a0;border-radius:50%;background:radial-gradient(circle,#e2faff 0 8%,#76e6ff 20%,#4274b5 48%,#15213c 72%);box-shadow:0 0 20px #64dfff99;animation:corePulse 2.8s ease-in-out infinite}
+.reactor-base{position:absolute;bottom:0;left:8px;right:8px;height:20px;background:repeating-linear-gradient(90deg,#53617d 0 8px,#303c56 8px 14px);border-top:3px solid #8794b2}
+.reactor-label{position:absolute;top:174px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:1px;color:#a9c5e8;white-space:nowrap}
+.facility-console{position:absolute;bottom:43px;left:16px;width:55px;height:43px;border:4px solid #53617d;background:#18263a;box-shadow:inset 0 0 12px #58cfff44}
+.facility-console:before{content:"";position:absolute;left:8px;top:7px;width:29px;height:13px;background:#66dfff;box-shadow:0 0 9px #66dfff;opacity:.75}
+.facility-crate{position:absolute;bottom:42px;right:24px;width:42px;height:34px;background:repeating-linear-gradient(90deg,#8b7959 0 7px,#64583f 7px 12px);border:3px solid #b39a69;box-shadow:inset 0 0 0 3px #554b3b}
+.facility-floor{position:absolute;bottom:0;left:0;right:0;height:38px;background:repeating-linear-gradient(90deg,#333d57 0 34px,#202a40 35px 38px);border-top:4px solid #65718d}
+.floor-light{position:absolute;bottom:12px;left:18%;width:30px;height:3px;background:#5bdcff;box-shadow:0 0 10px #5bdcff,160px 0 0 #8e87ef,160px 0 10px #8e87ef}
+.mote-track{position:absolute;left:10%;right:10%;bottom:36px;height:1px}
+.mote-bot{position:absolute;left:0;bottom:0;width:24px;height:27px;animation:botWalk 8s linear infinite;animation-delay:var(--delay,0s);image-rendering:pixelated;filter:drop-shadow(0 3px 2px #050811)}
+.mote-bot .bot-body{position:absolute;left:3px;top:7px;width:18px;height:16px;background:#73d8e8;border:3px solid #d2f7ff;box-shadow:inset -4px -3px 0 #347b9b,0 -4px 0 -1px #9bf0f8}
+.mote-bot .bot-eye{position:absolute;left:8px;top:12px;width:4px;height:5px;background:#16243b;box-shadow:7px 0 #16243b,1px 1px 0 1px #f4ffff}
+.mote-bot .bot-antenna{position:absolute;left:11px;top:1px;width:3px;height:6px;background:#d2f7ff;box-shadow:0 -3px 0 1px #8e87ef}
+.mote-bot .bot-foot{position:absolute;left:4px;bottom:0;width:5px;height:4px;background:#d2f7ff;box-shadow:10px 0 #d2f7ff;animation:botFeet .22s steps(2,end) infinite}
+.mote-bot:nth-child(2){animation-duration:11s;animation-delay:-4s;transform:scale(.85)}
+.mote-bot:nth-child(3){animation-duration:9s;animation-delay:-6s;transform:scale(.92)}
+@keyframes botWalk{0%{left:0;transform:scaleX(1)}48%{left:calc(100% - 24px);transform:scaleX(1)}50%{left:calc(100% - 24px);transform:scaleX(-1)}98%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@keyframes botFeet{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes corePulse{0%,100%{filter:brightness(.9);box-shadow:0 0 14px #64dfff66}50%{filter:brightness(1.25);box-shadow:0 0 26px #64dfffbb}}
+.room-caption{display:flex;justify-content:space-between;gap:8px;margin:9px 0 0;color:#aab3ca;font-size:10px}
+.worker-card{margin-top:12px;padding:12px;border:1px solid #394765;border-radius:10px;background:#151d2e}
+.worker-card p{font-size:11px;line-height:1.55;color:var(--muted);margin:6px 0 10px}
+.worker-buy{width:100%;padding:11px;border:1px solid #716ba8;border-radius:8px;background:#282747;color:white;font-size:11px;font-weight:700}
+.worker-buy:disabled{opacity:.4}
+.room-locks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.room-lock{padding:10px 5px;text-align:center;border:1px dashed #46506a;border-radius:8px;color:#8993aa;background:#111827;font-size:9px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.mote-bot,.reactor-core,.mote-bot .bot-foot{animation:none}}
+
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:10px;color:var(--muted)}
+.text-button{border:0;background:none;color:var(--muted);text-decoration:underline;padding:5px;font-size:11px}
+.dev-button{border:1px solid #625d91;border-radius:8px;background:#1d2038;color:#c9c4ff;padding:7px 9px;font-size:10px;letter-spacing:1px}
+.dev-overlay{position:fixed;inset:0;z-index:20;background:#050711dd;display:grid;place-items:center;padding:18px}
+.dev-overlay[hidden]{display:none}
+.dev-modal{width:min(100%,390px);background:#121827;border:1px solid #625d91;border-radius:14px;padding:18px;box-shadow:0 0 40px #7772bd33}
+.dev-modal h2{font-size:16px;letter-spacing:2px;margin:0 0 8px;color:#d5cfff}
+.dev-input{width:100%;padding:12px;border:1px solid #526184;border-radius:8px;background:#0b1020;color:white;font:inherit;margin:10px 0}
+.dev-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dev-action{padding:11px;border:1px solid #625d91;border-radius:8px;background:#202940;color:white;font:inherit;font-size:12px}
+.dev-action.primary{background:#39365f;border-color:#aaa2ff}
+.dev-status{min-height:18px;color:#c9c4ff;font-size:11px;margin-top:8px}
+@media(min-width:650px){body{padding-top:38px}.core{width:138px;height:138px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">AN EXPERIMENT IN DARKNESS</div><h1>UNKNOWN<span style="color:#9994da">.</span></h1></div>
+ <div class="build">BUILD 0.4.2<br>THE AWAKENING</div>
+</header>
+<section class="panel core-panel">
+ <div class="label">ENERGY RESERVES</div><div class="energy" id="energy">0</div>
+ <div class="small">✧ <span id="rate">0</span> energy / second</div>
+ <button class="core" id="core" aria-label="Harvest energy">✧</button>
+ <button class="harvest" id="collect">[ HARVEST ENERGY ]</button>
+ <div class="small" style="margin-top:10px">Each harvest produces <b id="tapPower">1</b> energy</div>
+</section>
+<section class="stats">
+ <div class="panel"><div class="label">LIFETIME ENERGY</div><div class="stat-value" id="total">0</div></div>
+ <div class="panel"><div class="label">SYSTEMS RESTORED</div><div class="stat-value" id="systems">0 / 4</div></div>
+</section>
+<nav class="tabs" aria-label="Game sections">
+ <button class="tab active" data-tab="build">CONSTRUCTION</button>
+ <button class="tab" data-tab="facility">FACILITY</button>
+ <button class="tab" data-tab="mining">MINING</button>
+ <button class="tab" data-tab="artifacts">ARTIFACTS</button>
+ <button class="tab" data-tab="research">RESEARCH</button>
+ <button class="tab" data-tab="world">THE WORLD</button>
+</nav>
+<section class="panel view" id="build">
+ <div class="section-head"><b>ENERGY INFRASTRUCTURE</b><span class="label">GENERATORS</span></div>
+ <div class="action-list">
+  <button class="action" id="buy1"><span><b>01 — Forgotten Mote</b><br><span class="small">A tiny spark. +1 energy/sec</span><br><span class="small" id="cost1">Cost: 15 · Owned: 0</span></span><span class="plus">＋</span></button>
+  <button class="action" id="buy2"><span><b>02 — Ancient Beacon</b><br><span class="small">A signal through the dark. +8 energy/sec</span><br><span class="small" id="cost2">Cost: 100 · Owned: 0</span></span><span class="plus">＋</span></button>
+  <button class="action" id="buy3"><span><b>03 — Rift Extractor</b><br><span class="small">Draws power from somewhere else. +45 energy/sec</span><br><span class="small" id="cost3">Cost: 650 · Owned: 0</span></span><span class="plus">＋</span></button>
+  <button class="action" id="buy4"><span><b>04 — Heart Engine</b><br><span class="small">The world's buried heartbeat. +250 energy/sec</span><br><span class="small" id="cost4">Cost: 4,000 · Owned: 0</span></span><span class="plus">＋</span></button>
+ </div>
+ <div class="section-head" style="margin-top:17px"><b>GENERATOR CALIBRATION</b><span class="label">SCRAP + CRYSTALS</span></div>
+ <div class="transmission">Reinforce individual generators to increase their output. Each calibration level adds 10% production to that generator. Maximum level: 10.</div>
+ <div class="upgrade-grid" id="generatorUpgrades"></div>
+ <div class="section-head" style="margin-top:17px"><b>INDUSTRIAL SYSTEMS</b><span class="label">RESOURCE UPGRADES</span></div>
+ <div class="upgrade-grid" id="industryUpgrades"></div>
+</section>
+<section class="panel view" id="artifacts" hidden>
+ <div class="section-head"><b>ARTIFACT VAULT</b><span class="label" id="artifactCount">0 DISCOVERED</span></div>
+ <div class="transmission">Six artifacts can be equipped at once. Only equipped artifacts affect your systems. Duplicate discoveries remain in your vault until you choose to merge them.</div>
+ <div class="section-head" style="margin-top:15px"><b>EQUIPPED RELICS</b><span class="label">6 SLOTS</span></div>
+ <div class="artifact-slots" id="artifactSlots"></div>
+ <div class="notice" id="artifactBonusSummary">No artifact bonuses active.</div>
+ <div class="section-head" style="margin-top:16px"><b>YOUR COLLECTION</b><span class="label">INVENTORY</span></div>
+ <div class="artifact-list" id="artifactInventory"></div>
+ <div class="section-head" style="margin-top:16px"><b>MERGE LABORATORY</b><span class="label">3 IDENTICAL → 1</span></div>
+ <div class="transmission">Merge three copies of the same artifact and rarity into one of the next rarity. Equipped copies are protected and cannot be consumed. Some rarities unlock additional effects.</div>
+ <div class="artifact-list" id="mergeList"></div>
+ <div class="notice" style="margin-top:12px">THE NULL SINGULARITY is not created through merging. Its discovery conditions remain unknown.</div>
+</section>
+<section class="panel view" id="research" hidden>
+ <div class="section-head"><b>CORE MODIFICATIONS</b><span class="label">RESEARCH</span></div>
+ <div class="action-list">
+  <button class="action" id="tap1"><span><b>Focused Pulse</b><br><span class="small">Manual harvest produces +1 energy</span><br><span class="small" id="tap1cost">Cost: 50</span></span><span class="plus">＋</span></button>
+  <button class="action" id="tap2"><span><b>Resonance Loop</b><br><span class="small">Manual harvest produces +5 energy</span><br><span class="small" id="tap2cost">Cost: 350</span></span><span class="plus">＋</span></button>
+  <button class="action" id="tap3"><span><b>Echo Amplifier</b><br><span class="small">Manual harvest produces +20 energy</span><br><span class="small" id="tap3cost">Cost: 2,000</span></span><span class="plus">＋</span></button>
+ </div>
+ <div class="notice" style="margin-top:11px">Research improves your direct connection to the core. It does not affect generator production.</div>
+</section>
+<section class="panel view" id="facility" hidden>
+ <div class="section-head"><b>THE FACILITY</b><span class="label">REACTOR WING</span></div>
+ <p class="facility-intro">A quiet facility is slowly waking up. Its first maintenance unit has been recovered. Recruit workers and watch the old systems come alive.</p>
+ <div class="facility-scene" role="img" aria-label="Animated pixel-art reactor room with a glowing core and small maintenance robots walking across the floor">
+  <div class="facility-ceiling"></div><div class="facility-pipe"></div>
+  <div class="facility-window one"></div><div class="facility-window two"></div>
+  <div class="facility-console"></div><div class="reactor-unit"><div class="reactor-core"></div><div class="reactor-base"></div></div>
+  <div class="reactor-label">PRIMARY ENERGY CORE</div><div class="facility-crate"></div>
+  <div class="mote-track" id="moteTrack"></div><div class="facility-floor"></div><div class="floor-light"></div>
+ </div>
+ <div class="room-caption"><span>REACTOR ROOM · SECTOR 01</span><span id="facilityStatus">SYSTEMS STANDBY</span></div>
+ <div class="section-head" style="margin-top:17px"><b>WORKER PROGRAM</b><span class="label">AUTOMATION</span></div>
+ <div class="worker-card"><div class="section-head"><b>MOTE — Maintenance Unit</b><span class="rarity" id="moteCount">0 / 5</span></div><p>A tiny maintenance robot that wanders around the reactor and collects stray energy. Each MOTE generates 1 energy every 5 seconds (+0.2 energy/sec).</p><div class="resource-cost" id="moteCost">Recruitment cost: 100 Scrap · 50 Crystals</div><button class="worker-buy" id="recruitMote">RECRUIT MOTE</button></div>
+ <div class="room-locks"><div class="room-lock">MINING BAY<br>COMING ONLINE LATER</div><div class="room-lock">RESEARCH LAB<br>COMING ONLINE LATER</div><div class="room-lock">MAINTENANCE<br>COMING ONLINE LATER</div></div>
+ <div class="notice" style="margin-top:12px" id="workerNote">No workers recruited yet. The reactor room is waiting for its first little helper.</div>
+</section>
+<section class="panel view" id="mining" hidden>
+ <div class="section-head"><b>SUBSURFACE OPERATIONS</b><span class="label">MINING</span></div>
+ <div class="transmission">The ground beneath the facility is rich with unfamiliar materials. Spend energy to extract resources. Deeper zones contain rarer deposits.</div>
+ <div class="resource-grid">
+  <div class="resource"><span class="small">▧ SCRAP</span><strong id="scrap">0</strong></div>
+  <div class="resource"><span class="small">◇ CRYSTALS</span><strong id="crystals">0</strong></div>
+  <div class="resource"><span class="small">✧ VOID SHARDS</span><strong id="shards">0</strong></div>
+ </div>
+ <div class="label" style="margin:14px 0 7px">AVAILABLE MINING ZONES</div>
+ <button class="action zone selected" id="zone0"><span><b>01 — Shallow Vein</b><br><span class="small">Common deposits · Cost: 25 energy</span><p>Loose metal fragments and traces of crystalline material.</p></span><span class="plus">›</span></button>
+ <button class="action zone locked" id="zone1"><span><b>02 — Crystal Cavern</b><br><span class="small">Unlock at 1,000 lifetime energy · Cost: 150</span><p>Dense crystal formations pulse beneath the rock.</p></span><span class="plus">›</span></button>
+ <button class="action zone locked" id="zone2"><span><b>03 — Rift Scar</b><br><span class="small">Unlock at 10,000 lifetime energy · Cost: 750</span><p>Reality fractures here. Something valuable leaks through.</p></span><span class="plus">›</span></button>
+ <div class="notice" style="margin-top:12px"><b id="selectedZoneName">SHALLOW VEIN SELECTED</b><div id="zoneDetails" style="margin-top:5px">A reliable source of basic materials. Mining consumes energy from your reserves.</div></div>
+ <button class="mine-button" id="mineNow">[ BEGIN MINING — 25 ENERGY ]</button>
+ <div class="mine-log" id="mineLog" aria-live="polite">No recent excavation activity.</div>
+</section>
+<section class="panel view" id="world" hidden>
+ <div class="section-head"><b>RESTORATION PROJECT</b><span class="label">WORLD STATUS</span></div>
+ <div class="transmission" id="worldText">The surface is silent. Strange structures remain buried beneath the dark. Restore the core to reveal what happened here.</div>
+ <div style="margin-top:14px"><div class="section-head"><b id="milestoneName">Dormant Core</b><span class="label" id="milestoneProgress">0 / 100</span></div><div class="progress"><div id="progressBar"></div></div><div class="milestone" id="milestoneHint">First objective: generate 100 lifetime energy.</div></div>
+ <div class="notice" style="margin-top:14px"><b>TRANSMISSION LOG</b><div id="message" style="margin-top:6px">...is anyone there? The core is dormant. Give it energy.</div></div>
+ <div class="action-list" style="margin-top:12px">
+  <div class="action" id="restore1"><span><b>Signal Relay</b><br><span class="small">Restore at 100 lifetime energy</span></span><span class="small" id="status1">LOCKED</span></div>
+  <div class="action" id="restore2"><span><b>Surface Observatory</b><br><span class="small">Restore at 1,000 lifetime energy</span></span><span class="small" id="status2">LOCKED</span></div>
+  <div class="action" id="restore3"><span><b>Rift Gate</b><br><span class="small">Restore at 10,000 lifetime energy</span></span><span class="small" id="status3">LOCKED</span></div>
+  <div class="action" id="restore4"><span><b>Heart of the World</b><br><span class="small">Restore at 100,000 lifetime energy</span></span><span class="small" id="status4">LOCKED</span></div>
+ </div>
+</section>
+<div class="footer"><span>THE WORLD IS NOT EMPTY.</span><div style="display:flex;align-items:center;gap:9px"><button class="dev-button" id="devOpen">DEV ACCESS</button><button class="text-button" id="reset">Reset save</button></div></div>
+<div class="dev-overlay" id="devOverlay" hidden>
+ <section class="dev-modal" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+  <div id="devLocked">
+   <h2 id="devTitle">DEVELOPER ACCESS</h2>
+   <div class="small">Restricted system. Enter passcode to continue.</div>
+   <input class="dev-input" id="devPass" type="password" placeholder="Passcode" autocomplete="off">
+   <button class="dev-action primary" id="devUnlock" style="width:100%">UNLOCK</button>
+   <div class="dev-status" id="devStatus" aria-live="polite"></div>
+  </div>
+  <div id="devUnlocked" hidden>
+   <h2>DEVELOPER MENU</h2>
+   <div class="small">Grant energy to test progression, generators and research.</div>
+   <input class="dev-input" id="devAmount" type="number" min="1" step="1" value="1000" inputmode="numeric" aria-label="Energy amount">
+   <button class="dev-action primary" id="devGrant" style="width:100%">GRANT ENERGY</button>
+   <div class="dev-actions">
+    <button class="dev-action" data-grant="1000">+1,000</button>
+    <button class="dev-action" data-grant="10000">+10,000</button>
+    <button class="dev-action" data-grant="100000">+100,000</button>
+    <button class="dev-action" data-grant="1000000">+1,000,000</button>
+   </div>
+   <div class="dev-status" id="devFeedback" aria-live="polite">Granted energy also counts toward lifetime energy milestones.</div><div class="dev-actions"><button class="dev-action" id="devMaterials">+100 ALL MINING RESOURCES</button><button class="dev-action" id="devArtifacts">GRANT ARTIFACT COLLECTION</button></div>
+  </div>
+  <div class="dev-actions"><button class="dev-action" id="devLock">LOCK MENU</button><button class="dev-action" id="devClose">CLOSE</button></div>
+ </section>
+</div>
+<div class="small" style="text-align:center">Progress saves automatically on this device. Offline production is capped at 7 days.</div>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const KEY='unknown_idle_save_v2', OLD='unknown_idle_save_v1';
+ const DEV_PASSCODE='CORE-042'; // Change this value to set your own developer passcode
+ const fresh=()=>({energy:0,total:0,gens:[0,0,0,0],costs:[15,100,650,4000],tapPower:1,tapUpgrades:[false,false,false],restored:[false,false,false,false],mining:{scrap:0,crystals:0,shards:0,zone:0,mines:0},generatorLevels:[0,0,0,0],industry:{drill:0,matrix:0,rift:0},artifacts:{inventory:{},equipped:Array(6).fill(null),discovered:[]},facility:{mote:0},lastSeen:Date.now()});
+ const production=[1,8,45,250], names=['Forgotten Mote','Ancient Beacon','Rift Extractor','Heart Engine'];
+ const tapCosts=[50,350,2000], tapBonus=[1,5,20];
+ const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Ancient','Transcendent'];
+ const rarityColors=['#b8b8b8','#58c77a','#55a5ff','#b17aff','#ffb84d','#ff648c','#36d8d0','#ff4dff'];
+ const rarityScale=[1,1.7,2.8,4.5,7,11,17,26];
+ const artifactDefs=[
+  {id:'origin',name:'Shard of Origin',icon:'✧',base:0,effect:'energy',value:3,secondary:'mining',secondaryValue:2,source:'Shallow Vein and Crystal Cavern'},
+  {id:'hollow',name:'Hollow Core',icon:'◉',base:0,effect:'tap',value:5,secondary:'energy',secondaryValue:2,source:'Shallow Vein and Crystal Cavern'},
+  {id:'observer',name:"Observer's Eye",icon:'◈',base:1,effect:'exploration',value:5,secondary:'artifactChance',secondaryValue:3,source:'Signal Decoder / mining finds'},
+  {id:'entropy',name:'Entropy Loop',icon:'◎',base:1,effect:'efficiency',value:5,secondary:'offline',secondaryValue:3,source:'All mining zones'},
+  {id:'memory',name:'Memory Prism',icon:'◇',base:2,effect:'offline',value:10,secondary:'energy',secondaryValue:3,source:'Crystal Cavern and Rift Scar'},
+  {id:'compass',name:'Rift Compass',icon:'⌖',base:2,effect:'mining',value:10,secondary:'artifactChance',secondaryValue:2,source:'Crystal Cavern and Rift Scar'},
+  {id:'sun',name:'Captured Sun',icon:'☼',base:3,effect:'energy',value:15,secondary:'tap',secondaryValue:5,source:'Rift Scar'},
+  {id:'heart',name:'The Unliving Heart',icon:'♥',base:4,effect:'energy',value:20,secondary:'mining',secondaryValue:5,source:'Rift Scar'},
+  {id:'testament',name:'First Testament',icon:'▣',base:5,effect:'allResources',value:25,secondary:'offline',secondaryValue:10,source:'Major world discoveries'},
+  {id:'null',name:'THE NULL SINGULARITY',icon:'✹',base:7,effect:'null',value:0,source:'Secret discovery condition'}
+ ];
+ const artById=id=>artifactDefs.find(a=>a.id===id);
+ const evolvedGlyphs=['·','◉','◈','✧','✦','✹','⟡','☼'];
+ const artGlyph=(d,r)=>r>=3?evolvedGlyphs[r]:d.icon;
+ const artKey=(id,r)=>id+'|'+r;
+ const rarityName=r=>rarities[Math.max(0,Math.min(7,r))];
+ const artCount=()=>Object.values(s.artifacts.inventory).reduce((a,b)=>a+b,0);
+ const milestones=[100,1000,10000,100000], milestoneNames=['Signal Relay','Surface Observatory','Rift Gate','Heart of the World'];
+ const rateFor=gens=>gens.reduce((sum,n,i)=>sum+n*production[i],0);
+ let s=fresh();
+ try{
+  let raw=localStorage.getItem(KEY), old=false;
+  if(!raw){raw=localStorage.getItem(OLD);old=!!raw}
+  if(raw){
+   const data=JSON.parse(raw);
+   if(old){s.energy=Number(data.energy)||0;s.total=Number(data.total)||0;s.gens=[Number(data.motes)||0,Number(data.beacons)||0,0,0];s.costs=[Number(data.cost1)||15,Number(data.cost2)||100,650,4000];}
+   else s={...fresh(),...data};
+   s.gens=Array.isArray(s.gens)?s.gens:[0,0,0,0];s.costs=Array.isArray(s.costs)?s.costs:[15,100,650,4000];
+   s.tapUpgrades=Array.isArray(s.tapUpgrades)?s.tapUpgrades:[false,false,false];s.restored=Array.isArray(s.restored)?s.restored:[false,false,false,false];s.mining={scrap:0,crystals:0,shards:0,zone:0,mines:0,...(s.mining||{})};s.generatorLevels=Array.isArray(s.generatorLevels)?s.generatorLevels:[0,0,0,0];while(s.generatorLevels.length<4)s.generatorLevels.push(0);s.industry={drill:0,matrix:0,rift:0,...(s.industry||{})};s.artifacts={inventory:{},equipped:Array(6).fill(null),discovered:[],...(s.artifacts||{})};s.artifacts.inventory=s.artifacts.inventory||{};s.artifacts.equipped=Array.isArray(s.artifacts.equipped)?s.artifacts.equipped.slice(0,6):Array(6).fill(null);while(s.artifacts.equipped.length<6)s.artifacts.equipped.push(null);s.artifacts.discovered=Array.isArray(s.artifacts.discovered)?s.artifacts.discovered:[];s.facility={mote:0,...(s.facility||{})};s.facility.mote=Math.max(0,Math.min(5,Number(s.facility.mote)||0));
+   s._offlineElapsed=Math.max(0,Math.min(604800,(Date.now()-(Number(s.lastSeen)||Date.now()))/1000));
+  }
+ }catch(e){s=fresh()}
+ const fmt=n=>Math.floor(n).toLocaleString();
+ const equippedEffects=()=>{const out={energy:0,tap:0,efficiency:0,mining:0,offline:0,exploration:0,artifactChance:0,allResources:0,null:false};s.artifacts.equipped.forEach(x=>{if(!x)return;const d=artById(x.id);if(!d)return;const mult=rarityScale[x.rarity]||1;if(d.effect==='null'){out.energy+=50;out.mining+=25;out.offline+=25;return;}out[d.effect]=(out[d.effect]||0)+d.value*mult;if(x.rarity>=3&&d.secondary)out[d.secondary]=(out[d.secondary]||0)+d.secondaryValue*mult;});return out;};
+ const rate=()=>s.gens.reduce((sum,n,i)=>sum+n*production[i]*(1+(s.generatorLevels[i]||0)*.10),0)*(1+equippedEffects().energy/100)*(1+(s.industry.matrix||0)*.03)+(s.facility.mote||0)*.2;
+ if(s._offlineElapsed){const elapsed=s._offlineElapsed;delete s._offlineElapsed;const offlineRate=rate()*(1+(s.artifacts.equipped||[]).reduce((sum,x)=>{if(!x)return sum;const d=artifactDefs.find(a=>a.id===x.id);return sum+(d&&d.effect==='offline'?d.value*rarityScale[x.rarity]/100:0)},0));s.energy+=elapsed*offlineRate;s.total+=elapsed*offlineRate;}
+ function save(){s.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+ function add(n){s.energy+=n;s.total+=n;save();render()}
+ function buyGen(i){const c=s.costs[i];if(s.energy<c)return;s.energy-=c;s.gens[i]++;s.costs[i]=Math.ceil(c*(i===0?1.48:i===1?1.55:1.62));save();render()}
+ function generatorUpgradeCost(i){const level=s.generatorLevels[i]||0;return {scrap:Math.ceil([35,90,220,550][i]*Math.pow(1.75,level)),crystals:i<2?0:Math.ceil([0,0,8,22][i]*Math.pow(1.65,level))};}
+ function upgradeGenerator(i){const level=s.generatorLevels[i]||0;if(level>=10)return;const c=generatorUpgradeCost(i);if(s.mining.scrap<c.scrap||s.mining.crystals<c.crystals)return;s.mining.scrap-=c.scrap;s.mining.crystals-=c.crystals;s.generatorLevels[i]=level+1;save();render()}
+ const industryDefs=[{id:'drill',name:'Reinforced Drill',desc:'Improves extraction yield from every mining zone.',resource:'scrap',base:120,cap:5,effect:'Mining resource yield +10% per level.'},{id:'matrix',name:'Resonance Matrix',desc:'Connects the facility generators into a more efficient network.',resource:'crystals',base:45,cap:5,effect:'Global energy production +3% per level.'},{id:'rift',name:'Rift Tuning',desc:'Stabilizes weak signals from beyond the Rift Scar.',resource:'shards',base:12,cap:5,effect:'Artifact discovery chance +5% per level.'}];
+ function industryCost(d){return Math.ceil(d.base*Math.pow(2.15,s.industry[d.id]||0));}
+ function buyIndustry(id){const d=industryDefs.find(x=>x.id===id);if(!d)return;const level=s.industry[id]||0,c=industryCost(d);if(level>=d.cap||s.mining[d.resource]<c)return;s.mining[d.resource]-=c;s.industry[id]=level+1;save();render()}
+ function moteCost(){const n=s.facility.mote||0;return {scrap:Math.ceil(100*Math.pow(1.8,n)),crystals:Math.ceil(50*Math.pow(1.65,n))};}
+ function recruitMote(){const n=s.facility.mote||0,c=moteCost();if(n>=5||s.mining.scrap<c.scrap||s.mining.crystals<c.crystals)return;s.mining.scrap-=c.scrap;s.mining.crystals-=c.crystals;s.facility.mote=n+1;save();render();}
+ function buyTap(i){if(s.tapUpgrades[i]||s.energy<tapCosts[i])return;s.energy-=tapCosts[i];s.tapUpgrades[i]=true;s.tapPower+=tapBonus[i];save();render()}
+ function artifactAdd(id,r){const k=artKey(id,r);s.artifacts.inventory[k]=(s.artifacts.inventory[k]||0)+1;if(!s.artifacts.discovered.includes(id))s.artifacts.discovered.push(id);save();render()}
+ function artifactEquip(key,slot){const [id,rs]=key.split('|'),r=Number(rs),k=artKey(id,r);if(!s.artifacts.inventory[k])return;if(s.artifacts.equipped[slot]){const old=s.artifacts.equipped[slot],ok=artKey(old.id,old.rarity);s.artifacts.inventory[ok]=(s.artifacts.inventory[ok]||0)+1;}s.artifacts.inventory[k]--;if(!s.artifacts.inventory[k])delete s.artifacts.inventory[k];s.artifacts.equipped[slot]={id,rarity:r};save();render()}
+ function artifactUnequip(slot){const x=s.artifacts.equipped[slot];if(!x)return;const k=artKey(x.id,x.rarity);s.artifacts.inventory[k]=(s.artifacts.inventory[k]||0)+1;s.artifacts.equipped[slot]=null;save();render()}
+ function artifactMerge(key){const [id,rs]=key.split('|'),r=Number(rs),k=artKey(id,r),d=artById(id);if(!d||id==='null'||r>=7||(s.artifacts.inventory[k]||0)<3)return;s.artifacts.inventory[k]-=3;if(!s.artifacts.inventory[k])delete s.artifacts.inventory[k];const nk=artKey(id,r+1);s.artifacts.inventory[nk]=(s.artifacts.inventory[nk]||0)+1;save();render()}
+ function discoverArtifact(){const zone=s.mining.zone;const hasNull=s.artifacts.discovered.includes('null')||s.artifacts.equipped.some(x=>x&&x.id==='null')||Object.keys(s.artifacts.inventory).some(k=>k.startsWith('null|'));if(!hasNull&&s.total>=100000&&s.mining.mines>=100&&zone===2&&Math.random()<.005){artifactAdd('null',7);return 'THE NULL SINGULARITY (TRANSCENDENT)';}const chance=Math.min(.45,([.035,.075,.13][zone]||.035)*(1+equippedEffects().exploration/100+equippedEffects().artifactChance/100+(s.industry.rift||0)*.05));if(Math.random()>chance)return null;const pool=zone===0?['origin','hollow','entropy']:zone===1?['origin','hollow','observer','entropy','memory','compass']:['observer','entropy','memory','compass','sun','heart','testament'];const id=pool[rand(0,pool.length-1)],d=artById(id);artifactAdd(id,d.base);return d.name+' ('+rarityName(d.base)+')';}
+ const zones=[{name:'Shallow Vein',cost:25,unlock:0,desc:'A reliable source of basic materials.',loot:()=>({scrap:rand(3,6),crystals:Math.random()<.22?rand(1,2):0,shards:0})},{name:'Crystal Cavern',cost:150,unlock:1000,desc:'Dense crystal formations pulse beneath the rock.',loot:()=>({scrap:rand(2,4),crystals:rand(3,6),shards:Math.random()<.12?1:0})},{name:'Rift Scar',cost:750,unlock:10000,desc:'Reality fractures here. Something valuable leaks through.',loot:()=>({scrap:rand(1,3),crystals:rand(2,5),shards:rand(1,2)+(Math.random()<.18?1:0)})}];
+ function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+ function selectZone(i){if(s.total<zones[i].unlock)return;s.mining.zone=i;render()}
+ function mine(){const z=zones[s.mining.zone];const cost=Math.max(1,Math.ceil(z.cost*(1-equippedEffects().efficiency/100)));if(s.energy<cost)return;s.energy-=cost;const loot=z.loot(),boost=1+equippedEffects().mining/100+equippedEffects().allResources/100+(s.industry.drill||0)*.10;s.mining.scrap+=Math.floor(loot.scrap*boost);s.mining.crystals+=Math.floor(loot.crystals*boost);s.mining.shards+=Math.floor(loot.shards*boost);s.mining.mines++;const found=[];if(loot.scrap)found.push(Math.floor(loot.scrap*boost)+' Scrap');if(loot.crystals)found.push(Math.floor(loot.crystals*boost)+' Crystals');if(loot.shards)found.push(Math.floor(loot.shards*boost)+' Void Shards');const artifact=discoverArtifact();if(artifact)found.push('ARTIFACT DISCOVERED: '+artifact);$('mineLog').textContent='EXCAVATION COMPLETE — '+(found.length?found.join(' · '):'No usable materials recovered.');save();render()}
+ function transmission(){
+  if(s.total>=100000)return 'The heart is beating again. A voice returns through the relay: “You found us.”';
+  if(s.total>=10000)return 'The Rift Gate opens. Beyond it, another light answers. It knows your name.';
+  if(s.total>=1000)return 'The observatory wakes. Its records show the darkness arrived from beneath the world.';
+  if(s.total>=100)return 'A signal breaks through the static: “If you can hear this, the surface is not empty.”';
+  if(s.total>=15)return 'The first mote flickers to life. Something in the distance responds.';
+  return '...is anyone there? The core is dormant. Give it energy.';
+ }
+ function renderArtifacts(){
+  const effects=equippedEffects();$('artifactCount').textContent=s.artifacts.discovered.length+' / 10 DISCOVERED';
+  $('artifactSlots').innerHTML=s.artifacts.equipped.map((x,i)=>{if(!x)return '<button class="art-slot" data-unequip="'+i+'"><span class="art-icon">＋</span>SLOT '+(i+1)+'<br><span class="small">EMPTY</span></button>';const d=artById(x.id),c=rarityColors[x.rarity];return '<button class="art-slot filled" style="--rarity:'+c+'" data-unequip="'+i+'"><span class="art-icon">'+artGlyph(d,x.rarity)+'</span><span class="rarity">'+rarityName(x.rarity).toUpperCase()+'</span><br>'+d.name+'<br><span class="small">Tap to unequip</span></button>';}).join('');
+  $('artifactBonusSummary').textContent='ACTIVE BONUSES — Energy +'+effects.energy.toFixed(1)+'% · Tap +'+effects.tap.toFixed(1)+'% · Mining +'+effects.mining.toFixed(1)+'% · Consumption -'+effects.efficiency.toFixed(1)+'% · Offline +'+effects.offline.toFixed(1)+'% · Artifact find chance +'+(effects.exploration+effects.artifactChance).toFixed(1)+'%';
+  const entries=Object.entries(s.artifacts.inventory).filter(([,n])=>n>0).sort((a,b)=>{const [ai,ar]=a[0].split('|'),[bi,br]=b[0].split('|');return Number(ar)-Number(br)||ai.localeCompare(bi)});
+  $('artifactInventory').innerHTML=entries.length?entries.map(([key,n])=>{const [id,rs]=key.split('|'),r=Number(rs),d=artById(id),c=rarityColors[r];return '<div class="artifact-card" style="--rarity:'+c+'"><div><span class="art-icon" style="display:inline-block;margin:0 8px 0 0">'+artGlyph(d,r)+'</span><b>'+d.name+'</b><br><span class="rarity">'+rarityName(r)+'</span> <span class="small">×'+n+'</span><br><span class="small">'+d.source+'</span></div><div class="artifact-actions"><button class="mini-action" data-equip="'+key+'">EQUIP</button></div></div>';}).join(''):'<div class="artifact-empty">Your vault is empty. Mine the underground zones to discover your first artifact.</div>';
+  const mergeable=entries.filter(([key,n])=>{const [id,rs]=key.split('|');return n>=3&&Number(rs)<7&&id!=='null'});
+  $('mergeList').innerHTML=mergeable.length?mergeable.map(([key,n])=>{const [id,rs]=key.split('|'),r=Number(rs),d=artById(id);return '<div class="artifact-card" style="--rarity:'+rarityColors[r]+'"><div><b>'+d.name+'</b><br><span class="rarity">'+rarityName(r)+'</span> ×'+n+' → <span class="rarity" style="color:'+rarityColors[r+1]+'">'+rarityName(r+1)+'</span></div><button class="mini-action" data-merge="'+key+'">MERGE 3</button></div>';}).join(''):'<div class="artifact-empty">No merge available yet. Collect three identical copies of the same rarity.</div>';
+  $('artifactSlots').querySelectorAll('[data-unequip]').forEach(b=>b.addEventListener('click',()=>artifactUnequip(Number(b.dataset.unequip))));$('artifactInventory').querySelectorAll('[data-equip]').forEach(b=>b.addEventListener('click',()=>{const slot=s.artifacts.equipped.findIndex(x=>!x);if(slot<0){$('artifactBonusSummary').textContent='All six slots are occupied. Unequip an artifact first.';return;}artifactEquip(b.dataset.equip,slot)}));$('mergeList').querySelectorAll('[data-merge]').forEach(b=>b.addEventListener('click',()=>artifactMerge(b.dataset.merge)));
+ }
+ function renderIndustrial(){
+  $('generatorUpgrades').innerHTML=names.map((name,i)=>{const level=s.generatorLevels[i]||0,c=generatorUpgradeCost(i),disabled=level>=10||s.mining.scrap<c.scrap||s.mining.crystals<c.crystals;return '<div class="upgrade-card"><div class="row"><b>'+name+'</b><span class="rarity">LEVEL '+level+'/10</span></div><p>Output: +'+(level*10)+'% · Next level: +10%</p><div class="resource-cost">Cost: '+fmt(c.scrap)+' Scrap'+(c.crystals?' · '+fmt(c.crystals)+' Crystals':'')+'</div><button data-gen-upgrade="'+i+'" '+(disabled?'disabled':'')+'>'+(level>=10?'MAXIMUM CALIBRATION':'CALIBRATE GENERATOR')+'</button></div>';}).join('');
+  $('industryUpgrades').innerHTML=industryDefs.map(d=>{const level=s.industry[d.id]||0,c=industryCost(d),disabled=level>=d.cap||s.mining[d.resource]<c;return '<div class="upgrade-card"><div class="row"><b>'+d.name+'</b><span class="rarity">LEVEL '+level+'/'+d.cap+'</span></div><p>'+d.desc+' '+d.effect+'</p><div class="resource-cost">Cost: '+fmt(c)+' '+(d.resource==='shards'?'Void Shards':d.resource.charAt(0).toUpperCase()+d.resource.slice(1))+'</div><button data-industry="'+d.id+'" '+(disabled?'disabled':'')+'>'+(level>=d.cap?'MAXIMUM LEVEL':'PURCHASE UPGRADE')+'</button></div>';}).join('');
+  $('generatorUpgrades').querySelectorAll('[data-gen-upgrade]').forEach(b=>b.addEventListener('click',()=>upgradeGenerator(Number(b.dataset.genUpgrade))));
+  $('industryUpgrades').querySelectorAll('[data-industry]').forEach(b=>b.addEventListener('click',()=>buyIndustry(b.dataset.industry)));
+ }
+ function renderFacility(){
+  const n=s.facility.mote||0,c=moteCost();$('moteCount').textContent=n+' / 5';$('moteCost').textContent=n>=5?'All MOTE units recruited.':'Recruitment cost: '+fmt(c.scrap)+' Scrap · '+fmt(c.crystals)+' Crystals';$('recruitMote').disabled=n>=5||s.mining.scrap<c.scrap||s.mining.crystals<c.crystals;$('recruitMote').textContent=n>=5?'MAXIMUM WORKERS':'RECRUIT MOTE';$('facilityStatus').textContent=n?'CORE ATTENDED · '+n+' WORKER'+(n===1?'':'S'):'SYSTEMS STANDBY';$('workerNote').textContent=n?n+' MOTE unit'+(n===1?' is':'s are')+' currently on shift. Automated harvesting: +'+(n*.2).toFixed(1)+' energy/sec.':'No workers recruited yet. The reactor room is waiting for its first little helper.';
+  $('moteTrack').innerHTML=Array.from({length:n},(_,i)=>'<div class="mote-bot" style="--delay:'+(-i*2.4)+'s" aria-hidden="true"><div class="bot-antenna"></div><div class="bot-body"></div><div class="bot-eye"></div><div class="bot-foot"></div></div>').join('');
+ }
+ function render(){
+  $('energy').textContent=fmt(s.energy);$('total').textContent=fmt(s.total);$('rate').textContent=fmt(rate());$('tapPower').textContent=fmt(s.tapPower);
+  $('systems').textContent=s.restored.filter(Boolean).length+' / 4';
+  $('scrap').textContent=fmt(s.mining.scrap);$('crystals').textContent=fmt(s.mining.crystals);$('shards').textContent=fmt(s.mining.shards);renderArtifacts();renderIndustrial();renderFacility();
+  zones.forEach((z,i)=>{const b=$('zone'+i),locked=s.total<z.unlock;b.disabled=locked;b.classList.toggle('selected',s.mining.zone===i);b.classList.toggle('locked',locked);});
+  const zone=zones[s.mining.zone];$('selectedZoneName').textContent=zone.name.toUpperCase()+' SELECTED';$('zoneDetails').textContent=zone.desc+' Each excavation costs '+fmt(zone.cost)+' energy. Reinforced Drill bonus: +'+((s.industry.drill||0)*10)+'% yield.';$('mineNow').textContent='[ BEGIN MINING — '+fmt(zone.cost)+' ENERGY ]';$('mineNow').disabled=s.energy<zone.cost;
+  for(let i=0;i<4;i++){const c=$('cost'+(i+1));c.textContent='Cost: '+fmt(s.costs[i])+' · Owned: '+s.gens[i];$('buy'+(i+1)).disabled=s.energy<s.costs[i];}
+  for(let i=0;i<3;i++){const b=$('tap'+(i+1));b.disabled=s.tapUpgrades[i]||s.energy<tapCosts[i];$('tap'+(i+1)+'cost').textContent=s.tapUpgrades[i]?'RESEARCH COMPLETE':'Cost: '+fmt(tapCosts[i]);}
+  $('message').textContent=transmission();
+  $('worldText').textContent=s.total>=100000?'The Heart of the World beats once more. The silence is finally broken.':s.total>=10000?'The Rift Gate is open. The world beyond is waiting.':s.total>=1000?'The observatory has revealed the first clue: the darkness came from below.':'The surface is silent. Strange structures remain buried beneath the dark. Restore the core to reveal what happened here.';
+  const next=milestones.findIndex((m,i)=>s.total<m);
+  const idx=next<0?3:next;
+  const previous=idx===0?0:milestones[idx-1];
+  const target=milestones[idx];
+  $('milestoneName').textContent=next<0?'All known systems restored':milestoneNames[idx];
+  $('milestoneProgress').textContent=fmt(Math.min(s.total,target))+' / '+fmt(target);
+  $('progressBar').style.width=Math.min(100,s.total/target*100)+'%';
+  $('milestoneHint').textContent=next<0?'The next chapter has yet to be discovered.':'Next objective: '+fmt(target)+' lifetime energy.';
+  milestones.forEach((m,i)=>{$('status'+(i+1)).textContent=s.restored[i]?'RESTORED':s.total>=m?'READY':'LOCKED';});
+  $('restore1').style.opacity=s.total>=100?1:.48;$('restore2').style.opacity=s.total>=1000?1:.48;$('restore3').style.opacity=s.total>=10000?1:.48;$('restore4').style.opacity=s.total>=100000?1:.48;
+ }
+ $('collect').addEventListener('click',()=>add(Math.floor(s.tapPower*(1+equippedEffects().tap/100))));$('core').addEventListener('click',()=>add(Math.floor(s.tapPower*(1+equippedEffects().tap/100))));
+ for(let i=0;i<4;i++)$('buy'+(i+1)).addEventListener('click',()=>buyGen(i));
+ for(let i=0;i<3;i++)$('tap'+(i+1)).addEventListener('click',()=>buyTap(i));
+ $('recruitMote').addEventListener('click',recruitMote);
+ document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));
+  document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==btn.dataset.tab);
+ }));
+ milestones.forEach((m,i)=>$('restore'+(i+1)).addEventListener('click',()=>{
+  if(s.total<m||s.restored[i])return;s.restored[i]=true;save();render();
+ }));
+ const devOverlay=$('devOverlay');
+ function closeDev(){devOverlay.hidden=true;$('devPass').value='';$('devStatus').textContent='';}
+ $('devOpen').addEventListener('click',()=>{devOverlay.hidden=false;$('devLocked').hidden=false;$('devUnlocked').hidden=true;$('devPass').focus();});
+ $('devUnlock').addEventListener('click',()=>{
+  if($('devPass').value===DEV_PASSCODE){$('devLocked').hidden=true;$('devUnlocked').hidden=false;$('devStatus').textContent='';$('devAmount').focus();}
+  else $('devStatus').textContent='ACCESS DENIED — incorrect passcode.';
+ });
+ $('devPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('devUnlock').click();});
+ $('devGrant').addEventListener('click',()=>{const amount=Math.floor(Number($('devAmount').value));if(!Number.isFinite(amount)||amount<1){$('devFeedback').textContent='Enter an amount greater than zero.';return;}add(amount);$('devFeedback').textContent=fmt(amount)+' energy granted.';});
+ document.querySelectorAll('[data-grant]').forEach(btn=>btn.addEventListener('click',()=>{const amount=Number(btn.dataset.grant);add(amount);$('devFeedback').textContent=fmt(amount)+' energy granted.';}));
+ $('devLock').addEventListener('click',()=>{$('devUnlocked').hidden=true;$('devLocked').hidden=false;$('devPass').value='';$('devStatus').textContent='Developer menu locked.';$('devFeedback').textContent='Granted energy also counts toward lifetime energy milestones.';});
+ $('devClose').addEventListener('click',closeDev);
+ $('devMaterials').addEventListener('click',()=>{s.mining.scrap+=100;s.mining.crystals+=100;s.mining.shards+=100;save();render();$('devFeedback').textContent='100 of each mining resource granted.';});
+ $('devArtifacts').addEventListener('click',()=>{artifactDefs.filter(a=>a.id!=='null').forEach(a=>artifactAdd(a.id,a.base));$('devFeedback').textContent='One of each standard artifact granted. The Null Singularity remains secret.';});
+ for(let i=0;i<3;i++)$('zone'+i).addEventListener('click',()=>selectZone(i));$('mineNow').addEventListener('click',mine);
+ devOverlay.addEventListener('click',e=>{if(e.target===devOverlay)closeDev();});
+ $('reset').addEventListener('click',()=>{if(!confirm('Reset all UNKNOWN progress on this device? This cannot be undone.'))return;s=fresh();save();render();});
+ setInterval(()=>{const r=rate();if(r){s.energy+=r;s.total+=r;}save();render();},1000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',save);
+ render();save();
+})();
+</script>
+</body>
+</html>
