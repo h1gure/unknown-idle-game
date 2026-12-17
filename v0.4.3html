@@ -1,32 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101321">
-<title>UNKNOWN — The Awakening</title>
-<style>
-:root{color-scheme:dark;--panel:#121827;--line:#303951;--text:#e8eaff;--muted:#929bb1;--accent:#b9b1ff;--glow:#8e87ef}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#20213b 0%,#0b0e18 55%);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:20px 14px 40px}
-main{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;gap:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.eyebrow,.muted,.small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px}h1{font-size:25px;letter-spacing:4px;margin:5px 0 0}.build{text-align:right;font-size:11px;line-height:1.6;color:var(--muted)}
-.panel{background:rgba(18,24,39,.94);border:1px solid var(--line);border-radius:13px;padding:15px}
-.core-panel{text-align:center;background:radial-gradient(ellipse at center,#282b50 0%,#121827 72%)}
-.label{font-size:11px;letter-spacing:2px;color:var(--muted)}.energy{font-size:clamp(34px,10vw,48px);font-weight:800;color:#d5cfff;margin:7px 0}
-.core{width:120px;height:120px;margin:20px auto 16px;border:0;border-radius:50%;display:grid;place-items:center;font-size:48px;color:white;background:radial-gradient(circle,#b8b2ff 0%,#66639c 20%,#292b50 49%,#141727 72%);box-shadow:0 0 28px #8e87ef77,inset 0 0 20px #c5bfff66;cursor:pointer;transition:transform .08s}
-.core:active,.harvest:active,.action:active{transform:scale(.97)}
-button{font:inherit;cursor:pointer}.harvest{width:100%;padding:16px;border:2px solid #8581bd;border-radius:11px;background:#252b47;color:white;font-weight:800;letter-spacing:2px;box-shadow:0 0 22px #6766a522}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat-value{font-size:22px;font-weight:800;margin-top:5px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.action-list{display:grid;gap:9px}
-.action{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid #526184;border-radius:10px;background:#202940;color:var(--text);transition:transform .08s}
-.action:disabled{opacity:.38;cursor:not-allowed}.action b{font-size:13px}.action .small{font-size:11px;line-height:1.7}.plus{font-size:22px;color:var(--accent)}
-.transmission{font-size:13px;line-height:1.65;color:#c8c4ed}
-.progress{height:7px;background:#252b3e;border-radius:20px;overflow:hidden;margin-top:9px}.progress>div{height:100%;background:linear-gradient(90deg,#7772bd,#c2baff);width:0%;transition:width .2s}
-.milestone{font-size:11px;color:var(--muted);margin-top:7px}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tab{border:1px solid var(--line);border-radius:9px;padding:10px 4px;background:#151c2d;color:#b9bfd2;font-size:11px}.tab.active{border-color:#8581bd;background:#292b49;color:white}
+
 .view[hidden]{display:none}
 .artifact-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .art-slot{min-height:94px;border:1px dashed #59617e;border-radius:10px;background:#0d1423;color:var(--text);padding:8px 5px;text-align:center;font-size:10px}
