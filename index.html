@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101321">
-<title>UNKNOWN — The Awakening · v0.9.0</title>
+<title>UNKNOWN — The Awakening · v1.1.0</title>
 <style>
 :root{color-scheme:dark;--panel:#121827;--line:#303951;--text:#e8eaff;--muted:#929bb1;--accent:#b9b1ff;--glow:#8e87ef}
 *{box-sizing:border-box}
@@ -162,13 +162,58 @@ main,.app,.view,.panel,.upgrade-card,.upgrade-grid,.action-list{min-width:0;max-
 .dev-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.dev-resource-grid label{font-size:9px;color:#b8c2d7;min-width:0}.dev-resource-grid input{width:100%;min-width:0;box-sizing:border-box;margin-top:5px}
 .worker-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}.worker-portrait{background:#121c2d;border:1px solid #3c4964;border-radius:9px;padding:8px 3px;text-align:center;min-width:0}.worker-portrait svg{width:100%;max-width:62px;height:48px;image-rendering:pixelated;shape-rendering:crispEdges}.worker-portrait b{display:block;font-size:10px;margin-top:4px}.worker-portrait span{font-size:8px;color:#9da9c0}.worker-level{font-size:9px;color:#c6bfff;margin-top:3px}.worker-upgrade{margin-top:7px;width:100%;font-size:9px;padding:7px 3px}.worker-upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.worker-upgrade-card{padding:10px;border:1px solid #394765;border-radius:9px;background:#131d2e;min-width:0}.worker-upgrade-card p{font-size:10px;color:#9da9c0;line-height:1.4}
 @media(max-width:390px){.dev-resource-grid{grid-template-columns:1fr}.worker-roster{gap:4px}.worker-portrait{padding:6px 2px}}
+
+/* v1.1.0 — THE AWAKENING: atmospheric visual pass */
+:root{--cyan:#72e8ff;--violet:#a99aff;--pink:#d98bff;--mint:#83ffd0;--gold:#ffd38b;--glow:var(--cyan)}
+body{background:radial-gradient(ellipse at 50% -10%,#25365a 0%,#111827 38%,#080b14 82%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;background-image:linear-gradient(rgba(118,179,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(118,179,255,.07) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+main{position:relative;z-index:1}
+.panel{background:linear-gradient(145deg,rgba(21,31,52,.96),rgba(10,16,29,.97));border-color:#344b6b;box-shadow:0 10px 32px #0006,inset 0 1px 0 #a9dfff12;position:relative}
+.panel:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#79eaff08,transparent 35%,#b18cff08 75%,transparent)}
+header .eyebrow{color:#8cecff;text-shadow:0 0 12px #61dfff88}h1{text-shadow:0 0 18px #83eaff55,0 0 42px #8f7dff33}
+.core-panel{background:radial-gradient(ellipse at 50% 40%,#293d67 0%,#19233c 42%,#0d1424 82%);border-color:#55769a;box-shadow:0 0 32px #53cfff22,inset 0 0 36px #69cfff12}
+.core{background:radial-gradient(circle,#f5ffff 0 4%,#9bf3ff 10%,#6e9eff 24%,#574b9c 45%,#151c38 72%);box-shadow:0 0 14px #b6faff,0 0 34px #68dfffaa,0 0 76px #8175ff66,inset 0 0 22px #fff9;animation:coreFloat 4s ease-in-out infinite}
+@keyframes coreFloat{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-3px);filter:brightness(1.18)}}
+.core:before{content:"";position:absolute;width:148px;height:148px;border:1px solid #8ceeff66;border-radius:50%;box-shadow:0 0 18px #62dfff44;animation:orbitSpin 18s linear infinite}
+.core:after{content:"";position:absolute;width:166px;height:166px;border:1px dashed #b29dff55;border-radius:50%;animation:orbitSpin 30s linear infinite reverse}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.harvest,.mine-button{background:linear-gradient(110deg,#263f62,#353365 55%,#263c5a);border-color:#77dff5;box-shadow:0 0 18px #64dfff2b,inset 0 0 16px #9bdfff12;text-shadow:0 0 9px #b5f6ff66}
+button:not(:disabled):hover{box-shadow:0 0 18px #71dcff55,0 0 32px #9b82ff22}
+.tab{background:linear-gradient(145deg,#17263b,#101827);border-color:#344963;box-shadow:inset 0 1px 0 #a8eaff0b}.tab.active{background:linear-gradient(135deg,#294b67,#39345f);border-color:#82eaff;box-shadow:0 0 16px #65dfff44,inset 0 0 14px #8cecff16;color:#fff}
+.action,.research-card,.upgrade-card,.worker-upgrade-card,.exchange-card,.artifact-card,.gear-card,.resource,.restore-card,.journal-entry,.update-entry,.inventory-chip,.equipment-slot,.fold-section{background:linear-gradient(145deg,#18263b,#101827);border-color:#3a5270;box-shadow:inset 0 1px 0 #b6eaff0a,0 4px 14px #0002}
+.action{border-left:2px solid #5ccce9}.action .plus{color:#8cecff;text-shadow:0 0 12px #62dcff}
+.progress{background:#080f1c;box-shadow:inset 0 1px 5px #000}.progress>div,#mineProgressBar{background:linear-gradient(90deg,#4caacb,#8cecff,#b39aff);box-shadow:0 0 12px #6fe4ff99}
+.label{color:#8fa9c6}.transmission{color:#c6d9ed}.small,.muted{color:#9eafc7}
+.notice{border-color:#4c7190;background:linear-gradient(120deg,#17283b,#201f3d);color:#c8efff;box-shadow:inset 0 0 18px #68dfff0b,0 0 14px #5adfff0d}
+.facility-scene{border-color:#70dff5;box-shadow:0 0 22px #4bd7ff33,inset 0 0 45px #050a17;background:linear-gradient(#172b48 0 58%,#25344a 58% 100%)}
+.reactor-core{box-shadow:0 0 15px #8cf5ff,0 0 36px #64dfffcc,0 0 65px #6c8cff77;animation:corePulse 1.9s ease-in-out infinite}
+.reactor-unit{box-shadow:0 0 28px #65d8ff55,0 0 60px #7c70ff22}
+.facility-window{background:linear-gradient(135deg,#285a7a,#182c4c);box-shadow:inset 0 0 18px #72caff99,0 0 12px #55cfff55}
+.habitat-room{background:linear-gradient(#1b3853 0 70%,#34465b 70%);box-shadow:inset 0 0 28px #65dfff22,0 0 15px #5cdfff18}
+.habitat-lamp{background:#bafaff;box-shadow:0 0 25px 10px #8fddff99}
+.room-caption{color:#9deaff;text-shadow:0 0 8px #64dfff55}
+.fold-section summary{background:linear-gradient(90deg,#1b2b42,#151d31);color:#d8f6ff}.fold-section[open]{border-color:#557995;box-shadow:0 0 16px #62dfff13}
+.worker-portrait{background:linear-gradient(145deg,#1b2b43,#101827);border-color:#4b6a86;box-shadow:0 0 12px #69dfff12}.worker-portrait svg{filter:drop-shadow(0 0 5px #73eaff88)}
+.art-slot.filled{box-shadow:0 0 14px color-mix(in srgb,var(--rarity,#8e87ef) 25%,transparent),inset 0 0 18px #fff1}
+.artifact-card,.gear-card{box-shadow:inset 0 0 14px color-mix(in srgb,var(--rarity,#8e87ef) 10%,transparent),0 4px 14px #0003}
+.resource strong{color:#a7efff;text-shadow:0 0 12px #66dfff55}
+.chest-icon{filter:drop-shadow(0 0 9px #b49aff);color:#d6c6ff}
+.visual-banner{height:116px;position:relative;overflow:hidden;border:1px solid #466a87;border-radius:11px;margin:0 0 15px;background:#0b1525;box-shadow:inset 0 0 28px #5edfff15,0 0 18px #57cfff13;isolation:isolate}
+.visual-banner svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+.visual-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07101a88,transparent 65%),linear-gradient(0deg,#07101a55,transparent 60%);pointer-events:none}
+.visual-banner .banner-caption{position:absolute;left:13px;bottom:10px;z-index:2;color:#d9f8ff;font-size:9px;letter-spacing:2px;text-shadow:0 0 10px #62dfff;max-width:70%}
+#ambientFX{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.65}
+body.low-effects #ambientFX{display:none}body.low-effects .core,body.low-effects .reactor-core,body.low-effects .visual-banner{animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}#ambientFX{display:none}}
+@media(max-width:420px){.visual-banner{height:96px}.core:before{width:138px;height:138px}.core:after{width:154px;height:154px}}
+
 </style>
 </head>
 <body>
 <main>
 <header>
  <div><div class="eyebrow">AN EXPERIMENT IN DARKNESS</div><h1>UNKNOWN<span style="color:#9994da">.</span></h1></div>
- <div class="header-actions"><div class="build">BUILD 1.0.0<br>THE SOUNDING DARK</div><button class="menu-button" id="openSettings" aria-label="Open settings and statistics">☰</button></div>
+ <div class="header-actions"><div class="build">BUILD 1.1.0<br>THE AWAKENING</div><button class="menu-button" id="openSettings" aria-label="Open settings and statistics">☰</button></div>
 </header>
 <section class="panel core-panel">
  <div class="label">ENERGY RESERVES</div><div class="energy" id="energy">0</div>
@@ -314,7 +359,7 @@ main,.app,.view,.panel,.upgrade-card,.upgrade-grid,.action-list{min-width:0;max-
  <details class="fold-section"><summary>MATERIALS <span>4 resources</span></summary><div id="inventoryMaterials" class="inventory-materials"></div></details>
 </section>
 <section class="panel view" id="updates" hidden>
- <div class="section-head"><b>UPDATE LOG</b><span class="label">BUILD HISTORY</span></div><div class="update-entry"><b>v1.0.0 — THE LIVING WORLD</b><span>Worker upgrades and pixel characters, collapsible collection pages, equipment fixes, expanded developer controls, exploration and save backup tools.</span></div>
+ <div class="section-head"><b>UPDATE LOG</b><span class="label">BUILD HISTORY</span></div><div class="update-entry"><b>v1.1.0 — THE AWAKENING</b><span>Atmospheric visual overhaul, illustrated sector scenes, animated ambient particles, luminous interfaces, richer reactor and mining effects.</span></div><div class="update-entry"><b>v1.0.0 — THE LIVING WORLD</b><span>Worker upgrades and pixel characters, collapsible collection pages, equipment fixes, expanded developer controls, exploration and save backup tools.</span></div>
  <div class="update-entry"><b>v0.9.0 — THE COLLECTOR'S UPDATE</b><span>Central inventory, compact artifact vault, six-slot mining loadout, eight-tier mining gear, gear merging, Autominer research and quality-of-life improvements.</span></div>
  <div class="update-entry"><b>v0.8.0 — THE DEEP EXPEDITION</b><span>Timed mining expeditions, mining equipment, artifact auto-merge and expedition progress saving.</span></div>
  <div class="update-entry"><b>v0.7.3 — COMPACT NUMBERS</b><span>Readable large-number notation for mobile screens.</span></div>
@@ -389,6 +434,27 @@ main,.app,.view,.panel,.upgrade-card,.upgrade-grid,.action-list{min-width:0;max-
 (()=>{
 
  const $=id=>document.getElementById(id);
+
+ // v1.1.0 visual layer: original inline pixel scenes + lightweight ambient particles.
+ const bannerArt={
+  build:['SECTOR 01 · POWER GENERATION','<rect width="640" height="150" fill="#0a1424"/><path d="M0 112H640V150H0Z" fill="#26334a"/><path d="M0 20H640M0 48H640M0 76H640" stroke="#344b68" stroke-width="3"/><path d="M48 0V110M592 0V110" stroke="#415a78" stroke-width="7"/><rect x="250" y="18" width="140" height="106" rx="8" fill="#1c3450" stroke="#83eaff" stroke-width="4"/><circle cx="320" cy="66" r="37" fill="#263d73" stroke="#7beaff" stroke-width="5"/><circle cx="320" cy="66" r="23" fill="#75eaff" opacity=".8"/><circle cx="320" cy="66" r="11" fill="#f2ffff"/><path d="M275 111H365M290 124H350" stroke="#8beaff" stroke-width="5"/><path d="M85 92h70v24H85zM485 92h70v24h-70z" fill="#435a75"/><path d="M100 88v-35h40v35M500 88V53h40v35" fill="#18334a" stroke="#66dfff" stroke-width="3"/><g fill="#a8f4ff"><circle cx="170" cy="30" r="3"/><circle cx="455" cy="43" r="2"/><circle cx="215" cy="84" r="2"/></g>'],
+  facility:['SECTOR 01 · REACTOR WING','<rect width="640" height="150" fill="#0b1729"/><path d="M0 115H640V150H0Z" fill="#2a3a50"/><path d="M0 18H640M0 46H640" stroke="#415875" stroke-width="5"/><rect x="36" y="40" width="110" height="54" fill="#1c4160" stroke="#72dfff" stroke-width="5"/><rect x="494" y="40" width="110" height="54" fill="#1c4160" stroke="#72dfff" stroke-width="5"/><rect x="267" y="17" width="106" height="110" rx="7" fill="#1b2c47" stroke="#9ab4dc" stroke-width="5"/><circle cx="320" cy="65" r="37" fill="#3a568c" stroke="#8feeff" stroke-width="5"/><circle cx="320" cy="65" r="23" fill="#91f4ff"/><circle cx="320" cy="65" r="10" fill="#fff"/><path d="M282 128h76" stroke="#9af3ff" stroke-width="7"/><g fill="#d5eaff"><rect x="174" y="95" width="28" height="23"/><rect x="438" y="94" width="28" height="24"/></g><g fill="#67e7ff"><circle cx="188" cy="88" r="4"/><circle cx="452" cy="87" r="4"/></g>'],
+  mining:['SUBSURFACE · CRYSTAL CAVERN','<rect width="640" height="150" fill="#0a1021"/><path d="M0 0H640V150H0Z" fill="#17213a"/><path d="M0 120L70 70l45 25 62-65 56 52 65-68 70 70 55-40 70 52 70-65 77 48v71H0Z" fill="#26334d"/><g fill="#5be4ff" stroke="#b9f8ff" stroke-width="3"><path d="M95 119l25-58 24 58z"/><path d="M215 121l22-76 25 76z"/><path d="M410 125l30-68 27 68z"/><path d="M520 120l20-48 21 48z"/></g><g fill="#9c8bff" opacity=".9"><path d="M150 123l17-38 17 38z"/><path d="M330 123l22-55 22 55z"/><path d="M470 123l16-34 18 34z"/></g><path d="M0 132H640" stroke="#8cecff" stroke-width="3" opacity=".5"/><g fill="#d8fbff"><circle cx="180" cy="34" r="2"/><circle cx="385" cy="26" r="3"/><circle cx="570" cy="48" r="2"/></g>'],
+  artifacts:['RELIC VAULT · RECOVERED ANOMALIES','<rect width="640" height="150" fill="#101329"/><path d="M0 118H640V150H0Z" fill="#252644"/><g stroke="#887dcb" stroke-width="4" fill="#242b50"><path d="M75 110V42h82v68zM279 110V28h82v82zM483 110V42h82v68z"/></g><g fill="#bba9ff" stroke="#e1d7ff" stroke-width="3"><path d="M116 24l23 32-23 32-23-32z"/><path d="M320 10l26 38-26 38-26-38z"/><path d="M524 24l23 32-23 32-23-32z"/></g><g fill="#91eeff"><circle cx="116" cy="56" r="7"/><circle cx="320" cy="48" r="8"/><circle cx="524" cy="56" r="7"/></g><path d="M0 118H640" stroke="#a99aff" stroke-width="3"/>'],
+  shop:['THE EXCHANGE · RESOURCE EXCHANGE','<rect width="640" height="150" fill="#101b2c"/><path d="M0 112H640V150H0Z" fill="#2a354a"/><g stroke-width="4"><rect x="70" y="38" width="120" height="75" rx="7" fill="#243f55" stroke="#78eaff"/><rect x="260" y="38" width="120" height="75" rx="7" fill="#352e59" stroke="#b49cff"/><rect x="450" y="38" width="120" height="75" rx="7" fill="#344b4d" stroke="#8bffd5"/></g><g fill="#9df2ff"><path d="M130 48l22 27-22 27-22-27z"/><circle cx="320" cy="75" r="23" fill="#b49cff"/><path d="M510 48l22 27-22 27-22-27z"/></g><g fill="#dffcff"><path d="M205 72h35m-10-10 10 10-10 10M395 72h35m-10-10 10 10-10 10" stroke="#dffcff" stroke-width="4" fill="none"/></g>'],
+  research:['RESEARCH LAB · CORE MODIFICATIONS','<rect width="640" height="150" fill="#0c1729"/><g stroke="#52718e" stroke-width="3" fill="#182943"><path d="M70 25h100v90H70zM270 25h100v90H270zM470 25h100v90H470z"/></g><g stroke="#83eaff" stroke-width="3" fill="none"><path d="M170 70h100M370 70h100M120 25V10h400v15"/><circle cx="120" cy="70" r="24"/><circle cx="320" cy="70" r="24"/><circle cx="520" cy="70" r="24"/></g><g fill="#a4f4ff"><circle cx="120" cy="70" r="10"/><circle cx="320" cy="70" r="10"/><circle cx="520" cy="70" r="10"/></g><path d="M0 132H640" stroke="#42607d" stroke-width="4"/>'],
+  world:['THE UNKNOWN · SOMETHING IS AWAKE','<rect width="640" height="150" fill="#090f20"/><circle cx="320" cy="70" r="66" fill="#25244c" stroke="#786dbb" stroke-width="3"/><circle cx="320" cy="70" r="48" fill="#182b4b" stroke="#67dff5" stroke-width="2"/><path d="M320 17l13 39 39 14-39 13-13 39-13-39-39-13 39-14z" fill="#8cecff" opacity=".85"/><path d="M0 124l80-28 70 20 80-32 90 40 85-28 75 20 80-28 80 28v34H0z" fill="#1b2c43"/><g fill="#8deeff"><circle cx="100" cy="28" r="2"/><circle cx="200" cy="42" r="3"/><circle cx="440" cy="27" r="2"/><circle cx="550" cy="47" r="3"/></g>'],
+  journal:['FIELD JOURNAL · ANOMALY ARCHIVE','<rect width="640" height="150" fill="#11162a"/><path d="M0 118H640V150H0Z" fill="#26334a"/><g transform="translate(95 18)"><path d="M0 0h150v98H0z" fill="#24364e" stroke="#86eaff" stroke-width="4"/><path d="M18 20h112M18 38h112M18 56h78" stroke="#91b9d5" stroke-width="4"/><circle cx="205" cy="49" r="43" fill="#25274a" stroke="#aa96ff" stroke-width="4"/><path d="M205 15l12 23 25 11-25 12-12 24-12-24-25-12 25-11z" fill="#a99aff"/><path d="M290 18l24 28-24 28-24-28z" fill="#79eaff" stroke="#d6fbff" stroke-width="3"/></g>'],
+  inventory:['FIELD INVENTORY · RECOVERED MATERIAL','<rect width="640" height="150" fill="#10192b"/><path d="M0 118H640V150H0Z" fill="#29364c"/><g stroke-width="4"><path d="M110 105V46h90v59z" fill="#253d58" stroke="#72eaff"/><path d="M275 105V30h90v75z" fill="#312c56" stroke="#b49cff"/><path d="M440 105V46h90v59z" fill="#254b4b" stroke="#8bffd5"/></g><g fill="#8cecff"><path d="M155 30l25 35-25 35-25-35z"/><circle cx="320" cy="66" r="27" fill="#b49cff"/><path d="M485 30l25 35-25 35-25-35z"/></g>'],
+  updates:['ARCHIVE · FACILITY VERSION RECORD','<rect width="640" height="150" fill="#101a2d"/><path d="M0 120H640V150H0Z" fill="#26344a"/><g fill="#1e3450" stroke="#70dff5" stroke-width="3"><rect x="115" y="18" width="115" height="96"/><rect x="262" y="18" width="115" height="96"/><rect x="409" y="18" width="115" height="96"/></g><g fill="#a9efff"><path d="M145 43h55v5h-55zM145 59h55v5h-55zM145 75h40v5h-40zM292 43h55v5h-55zM292 59h55v5h-55zM292 75h40v5h-40zM439 43h55v5h-55zM439 59h55v5h-55zM439 75h40v5h-40z"/></g>']
+ };
+ const sceneNames={build:'ENERGY INFRASTRUCTURE',facility:'REACTOR WING',mining:'SUBSURFACE OPERATIONS',artifacts:'ARTIFACT VAULT',shop:'THE EXCHANGE',research:'RESEARCH LAB',world:'THE UNKNOWN',journal:'DISCOVERY JOURNAL',inventory:'FIELD INVENTORY',updates:'ARCHIVE'};
+ Object.keys(bannerArt).forEach(id=>{const panel=document.getElementById(id);if(!panel)return;const head=panel.querySelector('.section-head');if(!head)return;const [caption,art]=bannerArt[id];const el=document.createElement('div');el.className='visual-banner';el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 640 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+art+'</svg><span class="banner-caption">'+caption+'</span>';head.insertAdjacentElement('afterend',el);});
+ const fx=document.createElement('canvas');fx.id='ambientFX';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);const ctx=fx.getContext('2d');let particles=[],w=0,h=0,raf=0;
+ function resizeFX(){const d=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;fx.width=Math.floor(w*d);fx.height=Math.floor(h*d);fx.style.width=w+'px';fx.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);particles=Array.from({length:Math.min(46,Math.floor(w/9))},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.5,v:.12+Math.random()*.32,a:.15+Math.random()*.48,p:Math.random()*6.28,hue:Math.random()<.65?190:260}));}
+ function drawFX(){if(document.hidden||document.body.classList.contains('low-effects')){raf=requestAnimationFrame(drawFX);return;}ctx.clearRect(0,0,w,h);for(const q of particles){q.y-=q.v;q.x+=Math.sin(q.p+=.008)*.18;if(q.y<-4){q.y=h+4;q.x=Math.random()*w;}ctx.beginPath();ctx.fillStyle=`hsla(${q.hue},95%,78%,${q.a})`;ctx.shadowBlur=10;ctx.shadowColor=`hsla(${q.hue},100%,70%,.8)`;ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fill();}ctx.shadowBlur=0;raf=requestAnimationFrame(drawFX);}
+ resizeFX();window.addEventListener('resize',resizeFX,{passive:true});drawFX();
+
  // Procedural audio: generated locally with Web Audio; no external tracks or files.
  let audioCtx=null, masterGain=null, ambienceGain=null, sfxGain=null, musicGain=null;
  let audioReady=false,audioMuted=false,ambientProfile='balanced',ambientEvents=true,uiSounds=true,masterLevel=.7,ambientNodes=[],ambientTimer=null,eventTimer=null,currentScene='build';
